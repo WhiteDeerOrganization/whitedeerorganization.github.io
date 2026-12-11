@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bagh Chal Invite</title>
+  <meta name="description" content="A friend invites you to an online match in Bagh Chal 3D: Tigers vs Goats.">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .code { font-size: 2.75rem; font-weight: 700; letter-spacing: 0.3em; margin: 8px 0 24px; }
+    .button { display: inline-block; padding: 14px 28px; border-radius: 12px; background: var(--accent);
+              color: var(--bg); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>A friend invites you to play</h1>
+      <p class="muted">Bagh Chal 3D: Tigers vs Goats</p>
+    </header>
+
+    <p>Install the game, open Online, choose Join by code and enter:</p>
+    <div class="code" id="code">——————</div>
+    <a class="button" href="https://play.google.com/store/apps/details?id=com.whitedeer.baghchal">Get it on Google Play</a>
+  </main>
+  <script>
+    var code = new URLSearchParams(location.search).get('code');
+    if (code && /^\d{6}$/.test(code)) document.getElementById('code').textContent = code;
+  </script>
+</body>
+</html>
