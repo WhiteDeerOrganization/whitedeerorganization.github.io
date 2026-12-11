@@ -11,7 +11,7 @@
   <main>
     <header>
       <h1>Privacy Policy</h1>
-      <p class="muted">Bagh Chal 3D: Tigers vs Goats · Last updated: November 28, 2026</p>
+      <p class="muted">Bagh Chal 3D: Tigers vs Goats · Last updated: December 11, 2026</p>
     </header>
 
     <h2>1. Who is responsible</h2>
@@ -19,6 +19,15 @@
 
     <h2>2. What data is processed</h2>
     <p>The game has no accounts and does not ask for your name, email or phone number. Game progress and settings are stored only on your device and are not sent to us.</p>
+    <p><strong>Online mode.</strong> When you open Online to play with a friend, the game signs in to Firebase with a random anonymous ID. It is not linked to your name, email or Google account. The game room is stored in Firebase Realtime Database and contains only:</p>
+    <ul>
+      <li>the anonymous IDs of the two players and the 6-digit room code;</li>
+      <li>match settings (which side the host plays, the turn time limit);</li>
+      <li>the moves of each match with their times, who is connected, and how a match ended;</li>
+      <li>the wins and losses of each player in this room.</li>
+    </ul>
+    <p>Your opponent sees the moves, whether you are connected and the score of your room. If you never open Online, none of this is created.</p>
+    <p><strong>Invite links.</strong> An invite link contains only the room code. You send it yourself with your device's share menu, so we do not see who you send it to. If the game is not installed, the link opens a page on GitHub Pages that shows the code; the page sets no cookies and has no analytics, but GitHub may log visitors' IP addresses for security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>).</p>
     <p>The game uses these Google services, which process data under <a href="https://policies.google.com/privacy">Google's privacy policy</a> (<a href="https://policies.google.com/technologies/partner-sites">how Google uses data from apps</a>):</p>
     <div class="table-wrap">
       <table>
@@ -47,6 +56,16 @@
             <td>Crash reports, device and app information, installation ID</td>
           </tr>
           <tr>
+            <td>Firebase Authentication</td>
+            <td>Anonymous sign-in for Online mode</td>
+            <td>Anonymous user ID, IP address, device and app information</td>
+          </tr>
+          <tr>
+            <td>Firebase Realtime Database</td>
+            <td>Running online matches (servers in Belgium, EU)</td>
+            <td>Room data listed above, IP address</td>
+          </tr>
+          <tr>
             <td>Google Play Billing</td>
             <td>In-app purchases</td>
             <td>Purchase details. We never see your payment details</td>
@@ -61,7 +80,7 @@
     <ul>
       <li><strong>Consent</strong>: personalized ads, analytics and crash reporting.</li>
       <li><strong>Legitimate interests</strong>: non-personalized ads that fund the free game.</li>
-      <li><strong>Contract</strong>: delivering purchased items.</li>
+      <li><strong>Contract</strong>: delivering purchased items, and running online matches you start.</li>
     </ul>
 
     <h2>4. Your choices and rights</h2>
@@ -70,6 +89,7 @@
     <p><strong>Deleting your data:</strong></p>
     <ul>
       <li>Game progress and settings: uninstall the game or clear its data in your device settings.</li>
+      <li>Online rooms: a room is deleted from the server when the last player leaves it. If a room was not left (for example, the game was uninstalled during a match), write to us with the room code and we will delete it.</li>
       <li>Advertising ID: reset or delete it in your device settings (usually <em>Settings → Privacy → Ads</em>).</li>
       <li>Analytics data is linked only to a random app instance ID, not to your name or contact details, and is deleted automatically after the retention period below. Reinstalling the game or clearing its data creates a new ID.</li>
     </ul>
@@ -79,6 +99,8 @@
     <ul>
       <li>On your device: until you uninstall the game or clear its data.</li>
       <li>Analytics: up to 14 months.</li>
+      <li>Online rooms: until the last player leaves the room.</li>
+      <li>Anonymous Online ID: kept by Firebase Authentication; clearing the game's data or reinstalling it creates a new ID.</li>
       <li>Crash reports and advertising data: under Google's retention rules.</li>
     </ul>
 
