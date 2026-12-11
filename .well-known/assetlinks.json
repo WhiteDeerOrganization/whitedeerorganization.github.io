@@ -3,6 +3,16 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
+      "package_name": "com.whitedeer.baghchal",
+      "sha256_cert_fingerprints": [
+        "A3:8B:5F:E7:ED:A8:7D:74:B3:D3:03:DE:8C:B5:A2:6D:64:90:C5:CA:56:F3:E8:71:72:AB:3F:DF:4E:53:07:48"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
       "package_name": "com.whitedeer.baghchal.dev",
       "sha256_cert_fingerprints": [
         "FB:86:EA:E1:5D:86:F1:37:AD:F8:7C:80:B7:91:50:E7:34:41:1D:22:D9:D6:31:C7:0C:A0:3B:90:E2:93:4F:B4"
