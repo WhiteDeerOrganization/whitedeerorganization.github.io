@@ -68,7 +68,7 @@ header{background:transparent}
 .intro{--s:min(40vw,300px);animation:introAuto 0s 5s forwards}
 @keyframes introAuto{to{visibility:hidden;pointer-events:none}}
 html.no-intro .intro{display:none}
-html.intro-on{overflow:hidden}
+html{scrollbar-gutter:stable}html.intro-on{overflow:hidden}
 .intro{position:fixed;inset:0;z-index:100;background:var(--bg)}
 .intro-name{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;top:calc(45% + var(--s)*.44);font-weight:800;letter-spacing:.32em;padding-left:.32em;font-size:clamp(13px,1.3vw,22px);color:var(--teal);-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat;animation:introName .95s .45s cubic-bezier(.6,0,.3,1) forwards}
 .intro-fly{position:absolute;left:calc(50% - var(--s)/2);top:calc(45% - var(--s)/2);width:var(--s);height:var(--s);pointer-events:none;opacity:0;animation:introIn .45s ease-out forwards}
