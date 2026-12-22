@@ -62,6 +62,7 @@ header{justify-content:space-between;align-items:center}.home-logo{pointer-event
 @media(max-width:760px){.home-logo{display:none}}
 
 /* Top bar is semi-transparent: the page shows through, softly blurred. */
+header{transition:transform .35s cubic-bezier(.4,0,.2,1)}header.hide{transform:translateY(-100%)}
 header{background:rgba(9,14,12,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
 
 /* Opening animation: the deer comes to life with a teal wave, then the whole screen lifts away like a curtain. */
@@ -140,6 +141,14 @@ setLang('en');
  }
  const skip=()=>finish(true),timer=setTimeout(()=>finish(false),2550);
  addEventListener('pointerdown',skip);addEventListener('keydown',skip);
+})();
+/* Top bar hides while scrolling down and comes back on any scroll up. */
+(() => {
+ const bar=document.querySelector('header'),menu=document.querySelector('.lang-menu');let last=scrollY;
+ addEventListener('scroll',()=>{
+  const y=scrollY,d=y-last;if(Math.abs(d)<6)return;
+  bar.classList.toggle('hide',d>0&&y>120&&(!menu||menu.hidden));last=y;
+ },{passive:true});
 })();
 const links=[...document.querySelectorAll('nav a')],sections=[...document.querySelectorAll('main section')];function active(){let id=sections[0].id;for(const s of sections)if(s.getBoundingClientRect().top<=innerHeight*.42)id=s.id;for(const a of links){let yes=a.hash==='#'+id;a.classList.toggle('active',yes);if(yes)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}addEventListener('scroll',active,{passive:true});addEventListener('resize',active);active();
 const thumbs=document.querySelector('#thumbs'),main=document.querySelector('#main-img'),counter=document.querySelector('#counter'),box=document.querySelector('#lightbox'),large=document.querySelector('#large'),lc=document.querySelector('#lc');let index=0;const galleryOrder=[1,9,10,2,7,8,3,6,4,11,12,5];const src=i=>'game-'+String(galleryOrder[i]).padStart(2,'0')+'.webp';for(let i=0;i<12;i++){const b=document.createElement('button');b.className='thumb';b.setAttribute('aria-label','Screenshot '+(i+1));const im=document.createElement('img');im.src=src(i);im.alt='';im.loading='lazy';b.append(im);b.onclick=()=>select(i);thumbs.append(b)}
