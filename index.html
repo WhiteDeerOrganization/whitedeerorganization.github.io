@@ -63,6 +63,8 @@ header{justify-content:space-between;align-items:center}.home-logo{pointer-event
 
 /* Goat piece that rolls over the game title, hops down and falls away. */
 .game-info{position:relative}.tiger-roll{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;border-radius:50%;filter:drop-shadow(0 .25em .35em #000a)}
+/* The bar logo stays hidden while the Home screen (which already shows the big logo) is on screen. */
+.home-logo{transition:opacity .3s,visibility .3s}header.at-home .home-logo{opacity:0;visibility:hidden}
 /* Top bar keeps the original solid background. */
 header{transition:transform .35s cubic-bezier(.4,0,.2,1)}header.hide{transform:translateY(-100%)}
 header{background:#090e0c}
@@ -189,6 +191,12 @@ setLang('en');
  }
  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(run,350)}},{threshold:.7});
  io.observe(title);
+})();
+/* Hide the bar logo on the Home screen. */
+(() => {
+ const bar=document.querySelector('header'),home=document.getElementById('home');if(!home)return;
+ const check=()=>bar.classList.toggle('at-home',home.getBoundingClientRect().bottom>innerHeight*.5);
+ check();addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
 })();
 const links=[...document.querySelectorAll('nav a')],sections=[...document.querySelectorAll('main section')];function active(){let id=sections[0].id;for(const s of sections)if(s.getBoundingClientRect().top<=innerHeight*.42)id=s.id;for(const a of links){let yes=a.hash==='#'+id;a.classList.toggle('active',yes);if(yes)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}addEventListener('scroll',active,{passive:true});addEventListener('resize',active);active();
 const thumbs=document.querySelector('#thumbs'),main=document.querySelector('#main-img'),counter=document.querySelector('#counter'),box=document.querySelector('#lightbox'),large=document.querySelector('#large'),lc=document.querySelector('#lc');let index=0;const galleryOrder=[1,9,10,2,7,8,3,6,4,11,12,5];const src=i=>'game-'+String(galleryOrder[i]).padStart(2,'0')+'.webp';for(let i=0;i<12;i++){const b=document.createElement('button');b.className='thumb';b.setAttribute('aria-label','Screenshot '+(i+1));const im=document.createElement('img');im.src=src(i);im.alt='';im.loading='lazy';b.append(im);b.onclick=()=>select(i);thumbs.append(b)}
