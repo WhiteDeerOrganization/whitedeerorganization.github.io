@@ -61,9 +61,9 @@ nav a{border-bottom:0}nav a>.sw>span{padding-bottom:inherit;border-bottom:2px so
 header{justify-content:space-between;align-items:center}.home-logo{pointer-events:auto;display:block;flex:none;margin:-18px 0 -18px -10px}.home-logo img{display:block;height:clamp(64px,4.8vw,92px);width:auto;transition:transform .2s}.home-logo:hover img{transform:scale(1.05)}
 @media(max-width:760px){.home-logo{display:none}}
 
-/* Top bar is semi-transparent: the page shows through, softly blurred. */
+/* Top bar keeps the original solid background. */
 header{transition:transform .35s cubic-bezier(.4,0,.2,1)}header.hide{transform:translateY(-100%)}
-header{background:rgba(9,14,12,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+header{background:#090e0c}
 
 /* Opening animation: the deer comes to life with a teal wave, then the whole screen lifts away like a curtain. */
 .intro{--s:min(40vw,300px);animation:introAuto 0s 5s forwards}
