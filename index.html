@@ -207,7 +207,8 @@ document.querySelectorAll('.contact .card').forEach(card=>{
 
 (() => {
  const hero=document.querySelector('#home'),canvas=hero.querySelector('canvas');
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ /* No ink effect on touch screens: it is a mouse-trail effect, and phone GPUs could flood the screen with it. */
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches){canvas.remove();return;}
  function track(move,lift){hero.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')move(e.clientX,e.clientY);});hero.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')lift();});
  const touch=e=>{let t=e.changedTouches[0];if(t)move(t.clientX,t.clientY);};hero.addEventListener('touchstart',e=>{lift();touch(e);},{passive:true});hero.addEventListener('touchmove',touch,{passive:true});hero.addEventListener('touchend',lift,{passive:true});hero.addEventListener('touchcancel',lift,{passive:true});}
  function fallback(){
@@ -220,8 +221,6 @@ document.querySelectorAll('.contact .card').forEach(card=>{
  resize();new ResizeObserver(resize).observe(hero);
  track((cx,cy)=>{let r=hero.getBoundingClientRect(),x=cx-r.left,y=cy-r.top;if(last){let dx=x-last.x,dy=y-last.y,l=Math.hypot(dx,dy);if(l<1)return;let n=Math.min(35,Math.ceil(l/5));for(let i=1;i<=n;i++){let q=i/n;for(let j=0;j<3;j++){let a=Math.random()*Math.PI*2;particles.push({x:last.x+dx*q+Math.cos(a)*4,y:last.y+dy*q+Math.sin(a)*4,vx:dx/l*1.5+Math.cos(a)*1.4,vy:dy/l*1.5+Math.sin(a)*1.4,phase:Math.random()*6.28,r:9+Math.random()*10,age:0,life:75+Math.random()*65});}}}last={x,y};if(particles.length>900)particles.splice(0,particles.length-900);if(!raf)raf=requestAnimationFrame(draw);},()=>last=null);
  }
- /* Phone GPUs can overflow the fluid simulation and flood the screen, so touch screens get the particle trail. */
- if(matchMedia('(pointer: coarse)').matches){fallback();return;}
  const gl=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:false,antialias:false});
  if(!gl||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'))){fallback();return;}
  const vert='#version 300 es\nlayout(location=0) in vec2 p;out vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0,1);}';
