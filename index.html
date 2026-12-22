@@ -61,6 +61,8 @@ nav a{border-bottom:0}nav a>.sw>span{padding-bottom:inherit;border-bottom:2px so
 header{justify-content:space-between;align-items:center}.home-logo{pointer-events:auto;display:block;flex:none;margin:-18px 0 -18px -10px}.home-logo img{display:block;height:clamp(64px,4.8vw,92px);width:auto;transition:transform .2s}.hl-box{position:relative;display:block}.hl-bird{position:absolute;background-image:url('logo-clean.png');background-repeat:no-repeat;--s:clamp(64px,4.8vw,92px)}/* On hover the birds fly off like in the opening animation, then quietly come back. */.home-logo.fly .hl-bird{animation:hlBird 1.9s calc(var(--d)*.6) forwards,introFlap .16s calc(var(--d)*.6) ease-in-out 7 alternate}@keyframes hlBird{0%{translate:0 0;scale:1;opacity:1;animation-timing-function:cubic-bezier(.4,.05,.75,.7)}45%{translate:calc(var(--dx)*var(--s)) calc(var(--dy)*var(--s));scale:.6;opacity:0}60%{translate:calc(var(--dx)*var(--s)*-.3) calc(var(--dy)*var(--s)*-.15);scale:.8;opacity:0;animation-timing-function:ease-out}100%{translate:0 0;scale:1;opacity:1}}
 @media(max-width:760px){.home-logo{display:none}}
 
+/* Tiger piece that rolls over the game title, hops down and falls away. */
+.game-info{position:relative}.tiger-roll{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;border-radius:50%;filter:drop-shadow(0 .25em .35em #000a)}
 /* Top bar keeps the original solid background. */
 header{transition:transform .35s cubic-bezier(.4,0,.2,1)}header.hide{transform:translateY(-100%)}
 header{background:#090e0c}
@@ -94,7 +96,7 @@ html{scrollbar-gutter:stable}html.intro-on{overflow:hidden}
 We focus on creating games with simple yet deep gameplay, engaging mechanics, and a memorable visual style.</p><p data-i18n="aboutP2">We combine creativity with modern technology to make every project more than just a game — an adventure that players want to return to.
 
 We are open to new projects and partnerships, offering a flexible approach to collaboration, attention to detail, and a strong commitment to quality.</p></div><div class="tech"><small data-i18n="tech">OUR TECHNOLOGIES</small><strong>Unity <span>/</span> C# <span>/</span> Blender</strong></div></section>
-<section id="games" class="games"><div class="section-label" data-i18n="gamesL">OUR GAMES</div><div class="two"><div><h2>Bagh Chal 3D:<br>Tigers vs Goats</h2><span class="status" data-i18n="status">CURRENTLY IN TESTING</span><hr><p data-i18n="gameP">A traditional Nepali strategy board game: four tigers hunt, while twenty goats try to trap them.</p><a class="privacy" href="https://whitedeerorganization.github.io/bagh-chal/privacy-policy/" target="_blank" rel="noopener" data-i18n="privacy">Privacy Policy ↗</a></div><div class="gallery"><button class="main-photo" aria-label="Enlarge screenshot"><img id="main-img" src="game-01.webp" alt="Bagh Chal 3D screenshot 1"></button><div class="thumbs" id="thumbs" aria-label="Game screenshots"></div><div class="controls"><button id="prev" aria-label="Previous screenshot">‹</button><span id="counter" aria-live="polite">01 / 12</span><button id="next" aria-label="Next screenshot">›</button></div></div></div></section>
+<section id="games" class="games"><div class="section-label" data-i18n="gamesL">OUR GAMES</div><div class="two"><div class="game-info"><img class="tiger-roll" src="tiger-piece.png" alt="" aria-hidden="true"><h2>Bagh Chal 3D:<br>Tigers vs Goats</h2><span class="status" data-i18n="status">CURRENTLY IN TESTING</span><hr><p data-i18n="gameP">A traditional Nepali strategy board game: four tigers hunt, while twenty goats try to trap them.</p><a class="privacy" href="https://whitedeerorganization.github.io/bagh-chal/privacy-policy/" target="_blank" rel="noopener" data-i18n="privacy">Privacy Policy ↗</a></div><div class="gallery"><button class="main-photo" aria-label="Enlarge screenshot"><img id="main-img" src="game-01.webp" alt="Bagh Chal 3D screenshot 1"></button><div class="thumbs" id="thumbs" aria-label="Game screenshots"></div><div class="controls"><button id="prev" aria-label="Previous screenshot">‹</button><span id="counter" aria-live="polite">01 / 12</span><button id="next" aria-label="Next screenshot">›</button></div></div></div></section>
 <section id="contact" class="contact"><div class="orbits"><i style="--d:80.73vw;--o:.45"></i><i style="--d:70.31vw;--o:.4"></i><i style="--d:59.9vw;--o:.35"></i><i style="--d:49.48vw;--o:.3"></i></div><div class="section-label" data-i18n="contactL">CONTACT US</div><div class="two"><div><h2 data-i18n="contactH">Let’s build<br><span class="teal">together</span></h2><div class="accent"></div><p data-i18n="contactP">Have a game idea or an existing project? <br>Let’s discuss how we can bring it to life.</p></div><div class="cards">
 <a class="card" href="mailto:games.whitedeer@gmail.com"><span class="icon"><img src="email.png" alt=""></span><span><b>Email</b><small>games.whitedeer@gmail.com</small></span><em>↗</em></a>
 <a class="card" href="https://www.linkedin.com/company/white-deer-games/" target="_blank" rel="noopener"><span class="icon"><img src="linkedin.png" alt=""></span><span><b>LinkedIn</b><small>White Deer Games</small></span><em>↗</em></a>
@@ -156,6 +158,37 @@ setLang('en');
  const last=logo.querySelectorAll('.hl-bird');let flying=false;
  logo.addEventListener('mouseenter',()=>{if(flying)return;flying=true;logo.classList.add('fly')});
  logo.addEventListener('animationend',e=>{if(e.animationName==='hlBird'&&![...last].some(b=>b.getAnimations().some(a=>a.animationName==='hlBird'&&a.playState==='running'))){logo.classList.remove('fly');flying=false}});
+})();
+/* Tiger piece: rolls along the first title line, drops past the title onto the divider, rolls off and fades. Once per page view. */
+(() => {
+ const box=document.querySelector('.game-info'),piece=box&&box.querySelector('.tiger-roll'),title=box&&box.querySelector('h2');
+ if(!piece||matchMedia('(prefers-reduced-motion: reduce)').matches){piece&&piece.remove();return}
+ function surfaces(){
+  const b=box.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(title);
+  const lines=[...r.getClientRects()].filter(q=>q.width>2),fs=parseFloat(getComputedStyle(title).fontSize);
+  const merged=[];lines.forEach(q=>{const m=merged.find(x=>Math.abs(x.top-q.top)<fs*.3);if(m){m.left=Math.min(m.left,q.left);m.right=Math.max(m.right,q.right)}else merged.push({top:q.top,left:q.left,right:q.right,height:q.height})});
+  const out=merged.slice(0,1).map(q=>({x0:q.left-b.left,x1:q.right-b.left,y:q.top-b.top+(q.height-fs)/2+fs*.29}));
+  const hr=box.querySelector('hr');if(hr){const h=hr.getBoundingClientRect();out.push({x0:h.left-b.left,x1:h.right-b.left,y:h.top-b.top})}
+  return {out,fs};
+ }
+ function run(){
+  const {out,fs}=surfaces();if(!out.length)return;
+  const R=Math.max(16,fs*.38),size=R*2;piece.style.width=piece.style.height=size+'px';
+  const dt=1/60,g=2600,frames=[];let x=out[0].x0+R,y=out[0].y-R,vx=fs*3.6,vy=0,a=0,on=0,t=0,fall=null;
+  while(t<6){
+   if(on!==null){const s=out[on];x+=vx*dt;a+=vx*dt/R;y=s.y-R;if(x>s.x1+R*.2){on=null;vy=-fs*.25}}
+   else{vy+=g*dt;x+=vx*dt;y+=vy*dt;a+=vx*dt/R*.8;
+    const land=out.find(s=>s.y-R>=y-vy*dt-.5&&y>=s.y-R&&x>s.x0&&x<s.x1);
+    if(land&&vy>0){y=land.y-R;if(vy>fs*4){vy=-vy*.32}else{vy=0;on=out.indexOf(land)}}
+    if(on===null&&!out.some(s=>s.y-R>y-1)){fall??=t}}
+   const op=t<.15?t/.15:fall!==null?Math.max(0,1-(t-fall)/.5):1;
+   frames.push({transform:`translate(${x-R}px,${y-R}px) rotate(${a}rad)`,opacity:op});t+=dt;
+   if(fall!==null&&t-fall>.5)break;
+  }
+  piece.animate(frames,{duration:frames.length*dt*1000,fill:'forwards'}).finished.then(()=>piece.style.opacity=0);
+ }
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(run,350)}},{threshold:.7});
+ io.observe(title);
 })();
 const links=[...document.querySelectorAll('nav a')],sections=[...document.querySelectorAll('main section')];function active(){let id=sections[0].id;for(const s of sections)if(s.getBoundingClientRect().top<=innerHeight*.42)id=s.id;for(const a of links){let yes=a.hash==='#'+id;a.classList.toggle('active',yes);if(yes)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}addEventListener('scroll',active,{passive:true});addEventListener('resize',active);active();
 const thumbs=document.querySelector('#thumbs'),main=document.querySelector('#main-img'),counter=document.querySelector('#counter'),box=document.querySelector('#lightbox'),large=document.querySelector('#large'),lc=document.querySelector('#lc');let index=0;const galleryOrder=[1,9,10,2,7,8,3,6,4,11,12,5];const src=i=>'game-'+String(galleryOrder[i]).padStart(2,'0')+'.webp';for(let i=0;i<12;i++){const b=document.createElement('button');b.className='thumb';b.setAttribute('aria-label','Screenshot '+(i+1));const im=document.createElement('img');im.src=src(i);im.alt='';im.loading='lazy';b.append(im);b.onclick=()=>select(i);thumbs.append(b)}
