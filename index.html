@@ -66,7 +66,7 @@ header{justify-content:space-between;align-items:center}.home-logo{pointer-event
 /* The bar logo stays hidden while the Home screen (which already shows the big logo) is on screen. */
 .home-logo{transition:opacity .3s,visibility .3s}header.at-home .home-logo{opacity:0;visibility:hidden}
 /* Top bar keeps the original solid background. */
-header{transition:transform .35s cubic-bezier(.4,0,.2,1)}header.hide{transform:translateY(-100%)}
+header{transition:transform .35s cubic-bezier(.4,0,.2,1)}
 header{background:#090e0c}
 
 /* Opening animation: the deer comes to life with a teal wave, then the whole screen lifts away like a curtain. */
@@ -145,14 +145,6 @@ setLang('en');
  }
  const skip=()=>finish(true),timer=setTimeout(()=>finish(false),2550);
  addEventListener('pointerdown',skip);addEventListener('keydown',skip);
-})();
-/* Top bar hides while scrolling down and comes back on any scroll up. */
-(() => {
- const bar=document.querySelector('header'),menu=document.querySelector('.lang-menu');let last=scrollY;
- addEventListener('scroll',()=>{
-  const y=scrollY,d=y-last;if(Math.abs(d)<6)return;
-  bar.classList.toggle('hide',d>0&&y>120&&(!menu||menu.hidden));last=y;
- },{passive:true});
 })();
 /* Logo birds: one flight per hover. */
 (() => {
